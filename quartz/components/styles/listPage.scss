@@ -1,40 +1,232 @@
 @use "../../styles/variables.scss" as *;
 
-ul.section-ul {
-  list-style: none;
-  margin-top: 2em;
-  padding-left: 0;
-}
+// ── File table ──────────────────────────────────────────
+.file-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
 
-li.section-li {
-  margin-bottom: 1em;
+  th,
+  td {
+    padding: 0.55rem 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid var(--lightgray);
+    vertical-align: middle;
+  }
 
-  & > .section {
-    display: grid;
-    grid-template-columns: fit-content(8em) 3fr 1fr;
+  thead th {
+    font-weight: 600;
+    color: var(--gray);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom: 2px solid var(--lightgray);
+  }
 
-    @media all and ($mobile) {
-      & > .tags {
-        display: none;
+  .col-date {
+    width: 0;           /* shrink to fit */
+    white-space: nowrap;
+    color: var(--gray);
+    font-size: 0.8rem;
+  }
+
+  .col-title {
+    a {
+      background-color: transparent;
+      color: var(--dark);
+      text-decoration: none;
+      font-weight: 500;
+
+      &:hover {
+        color: var(--secondary);
       }
     }
+  }
 
-    & > .desc > h3 > a {
-      background-color: transparent;
-    }
+  tbody tr {
+    transition: background 0.15s ease;
 
-    & .meta {
-      margin: 0 1em 0 0;
-      opacity: 0.6;
+    &:hover {
+      background: var(--light);
     }
   }
 }
 
-// modifications in popover context
-.popover .section {
-  grid-template-columns: fit-content(8em) 1fr !important;
+// ── Sort controls ──────────────────────────────────────
+.sort-controls {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  padding: 0.5rem 0;
+}
 
-  & > .tags {
-    display: none;
+.sort-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--gray);
+  white-space: nowrap;
+}
+
+.sort-buttons {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.sort-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.3rem 0.55rem;
+  font-size: 0.78rem;
+  border: 1px solid var(--lightgray);
+  border-radius: 5px;
+  background: var(--light);
+  color: var(--darkgray);
+  cursor: pointer;
+  transition: 0.15s ease;
+
+  &:hover {
+    border-color: var(--secondary);
+    color: var(--secondary);
+  }
+
+  &.active {
+    background: var(--secondary);
+    color: var(--light);
+    border-color: var(--secondary);
+  }
+}
+
+.sort-arrow {
+  font-size: 0.7rem;
+  line-height: 1;
+}
+
+// ── Folder hero banner ─────────────────────────────────
+.folder-hero {
+  position: relative;
+  width: 100%;
+  height: 240px;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+
+  .folder-hero-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .folder-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      var(--light) 0%,
+      rgba(0, 0, 0, 0.1) 50%,
+      transparent 100%
+    );
+    pointer-events: none;
+  }
+}
+
+// ── Subfolder card grid ────────────────────────────────
+.folder-subfolder-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.folder-subfolder-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--light);
+  border: 1px solid var(--lightgray);
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+    border-color: var(--secondary);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--secondary);
+    outline-offset: 2px;
+  }
+}
+
+.subfolder-card-image {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--lightgray);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .folder-subfolder-card:hover & img {
+    transform: scale(1.04);
+    transition: transform 0.3s ease;
+  }
+}
+
+.subfolder-card-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--lightgray);
+  color: var(--gray);
+
+  svg {
+    width: 36px;
+    height: 36px;
+    opacity: 0.4;
+  }
+}
+
+.subfolder-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.4) 0%,
+    transparent 60%
+  );
+  pointer-events: none;
+}
+
+.subfolder-card-title {
+  padding: 0.6rem 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--dark);
+  background: var(--light);
+  border-top: 1px solid var(--lightgray);
+}
+
+@media all and ($mobile) {
+  .folder-hero {
+    height: 160px;
+  }
+
+  .folder-subfolder-grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 0.75rem;
   }
 }

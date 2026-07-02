@@ -86,6 +86,43 @@ function computeFolderInfo(
     }
   }
 
+  // For folders without index content, look for a matching subject file
+  // (e.g., "OS/OS.md" within the "OS" folder) and use its frontmatter
+  for (const [key, info] of Object.entries(folderInfo)) {
+    const [existingTree, existingFile] = info
+    const frontmatter = existingFile.data.frontmatter
+
+    // Skip if folder already has content (from index.md or explicit file)
+    if (existingTree.children.length > 0 || frontmatter?.description) continue
+
+    const folder = key as SimpleSlug
+
+    // Look for a file matching "<folder>/<folder>" pattern
+    for (const [, file] of content) {
+      const fileSlug = file.data.slug ?? ""
+      const fileParts = fileSlug.split("/")
+      if (fileParts.length === 2 && fileParts[0] === folder && fileParts[1] === folder) {
+        const subjectFm = file.data.frontmatter
+        if (subjectFm) {
+          const title = typeof subjectFm.title === "string" ? subjectFm.title : undefined
+          const banner = subjectFm.banner as string | undefined
+          const description = subjectFm.description as string | undefined
+
+          folderInfo[folder] = defaultProcessedContent({
+            slug: joinSegments(folder, "index") as FullSlug,
+            frontmatter: {
+              title: title ?? `${i18n(locale).pages.folderContent.folder}: ${folder}`,
+              tags: [],
+              ...(banner ? { banner } : {}),
+              ...(description ? { description } : {}),
+            },
+          })
+        }
+        break
+      }
+    }
+  }
+
   return folderInfo
 }
 
