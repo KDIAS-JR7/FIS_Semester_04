@@ -12,12 +12,12 @@ Every architectural style is defined by two fundamental elements:
     
 - **Connectors:** The mechanisms that enable communication and coordination between components. (Examples: a function call, a network protocol, a database query).
 
-| **Architectural Style**       | **Core Concept**                                                                              | **Real-World Example**                                            |
-| ----------------------------- | --------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
-| **1. Language-based** 🔤      | Built closely around the structures of a specific programming paradigm (like objects in OOP). | Java applications using strict class hierarchies.                 |
-| **2. Repository-based** 🗄️   | A central data store accessed by independent computing components.                            | SQL Databases or Git version control systems.                     |
-| **3. Layered systems** 🥞     | Organized hierarchically; each layer provides services to the layer above it.                 | The OSI model of networking or standard Web APIs.                 |
-| **4. Interpreter-based** 🕹️  | A virtual machine executes a pseudo-program or instructions line-by-line.                     | The Java Virtual Machine (JVM) or game engines parsing scripts.   |
-| **5. Dataflow systems** 🌊    | Data moves through a series of pipeline stages that transform it along the way.               | Video rendering software or UNIX pipes (`cat file \| grep word`). |
-| **6. Implicit invocation** 🔔 | Components interact by broadcasting events rather than calling each other directly.           | Push notifications or UI buttons triggering event listeners.      |
-| **7. Process control** 🎛️    | A feedback loop continuously adjusts variables to maintain a specific state.                  | An cruise control system in a car or a thermostat app.            |
+| **Architectural Style**                                               | **Core Concept**                                                                              | **Real-World Example**                                            |
+| --------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| **1. Language-based** 🔤 [[Lesson 6.1 - Language-based]]              | Built closely around the structures of a specific programming paradigm (like objects in OOP). | Java applications using strict class hierarchies.                 |
+| **2. Repository-based** 🗄️ [[Lesson 6.2 - Repository-Based Systems]] | A central data store accessed by independent computing components.                            | SQL Databases or Git version control systems.                     |
+| **3. Layered systems** 🥞 [[Lesson 6.3 - Layered Systems]]            | Organized hierarchically; each layer provides services to the layer above it.                 | The OSI model of networking or standard Web APIs.                 |
+| **4. Interpreter-based** 🕹️                                          | A virtual machine executes a pseudo-program or instructions line-by-line.                     | The Java Virtual Machine (JVM) or game engines parsing scripts.   |
+| **5. Dataflow systems** 🌊                                            | Data moves through a series of pipeline stages that transform it along the way.               | Video rendering software or UNIX pipes (`cat file \| grep word`). |
+| **6. Implicit invocation** 🔔                                         | Components interact by broadcasting events rather than calling each other directly.           | Push notifications or UI buttons triggering event listeners.      |
+| **7. Process control** 🎛️                                            | A feedback loop continuously adjusts variables to maintain a specific state.                  | An cruise control system in a car or a thermostat app.            |

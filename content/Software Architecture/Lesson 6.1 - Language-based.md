@@ -29,12 +29,24 @@ Within this style, there are three primary variations you need for your notes: *
 
 A basic command-line calculator utility. The `main()` function reads user input, decides which operation to perform, and calls separate subroutines like `add()` or `subtract()`.
 
+>[!note]
+>- The main program and subroutine architectural style is best suited for
+computation-focused systems.
 ### 3. Pros & Cons
 
-- **Pros:** Very clear top-down execution flow; maps directly to how hardware executes instructions sequentially.
+- **Pros:**
+	- Very clear top-down execution flow; maps directly to how hardware executes instructions sequentially.
+	- When functions are well defined and do not produce side effects, they are considered like “black boxes.” Given an input, they will always have the same output. Further, library functions are easily integrated into programs.
     
 - **Cons:** Subroutines often rely on shared global data. If one subroutine accidentally modifies a global variable incorrectly, it can cause bugs across the entire system (**Global Data Vulnerability**).
 
+>[!note]
+>- Each subroutine may have its own local variables.
+>- A subroutine has access to all data within its scope.
+>- To access data outside its scope, data may be passed into the subroutines as parameters, by value or by reference, and data may be passed out of a subroutine as a return value.
+>- A principle of this paradigm is “one entry, one exit per subroutine,” which makes the control flow of the subroutine easier to follow.
+
+![[main-program-and-subroutine-architecture-l.png]]
 ## Variation B: Abstract Data Types (ADTs) 📦
 
 ### 1. Anatomy
@@ -71,7 +83,9 @@ stack.push("valid data");
     
 - **Connectors:** Method invocations (one object directly calling a method on another object).
     
-
+>[!note]
+>Decomposition - breaks a whole into parts.
+Generalization - allows you to factor out conceptual commonalities.
 ### 2. Design Example
 
 A banking application where a generic `Account` parent class has a method called `calculateInterest()`. A child class like `SavingsAccount` inherits that method automatically, allowing developers to reuse the code without rewriting it.
@@ -81,3 +95,8 @@ A banking application where a generic `Account` parent class has a method called
 - **Pros:** **Code Reuse** via inheritance and a close mapping to real-world entities, making the system intuitive to design.
     
 - **Cons:** **Tight Coupling.** If a method signature changes in a parent class, it can cause a chain reaction that breaks multiple child classes and any objects interacting with them.
+
+### OO Design Patterns
+- Creational Patterns
+- Structural Patterns
+- Behavioral patterns
