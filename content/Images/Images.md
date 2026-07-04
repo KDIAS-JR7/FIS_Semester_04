@@ -1,3 +1,3 @@
 ---
-Completion Status: ""
+Completion Status: Ongoing
 ---

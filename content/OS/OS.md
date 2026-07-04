@@ -4,4 +4,6 @@ Completion Status: Complete
 sticker: ""
 color: ""
 tags: ""
+Status: true
+Complete?: Complete
 ---
