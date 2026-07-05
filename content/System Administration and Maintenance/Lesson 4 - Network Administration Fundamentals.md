@@ -156,6 +156,12 @@ Modern services depend on Networking:
 	- ACLs, locations and what's included
 5. Incident logs and troubleshooting records
 	- past incidents and their resolutions
+
+# Why Is Network Documentation Important?
+- Facilitates Network Scaling and Upgrades
+- Supports Disaster Recovery and Business Continuity
+- Strengthens Network Security 
+- Simplifies Onboarding and Collaboration
 # Quiz Questions 
 **Question 4** A company has excellent network hardware. During an outage, recovery is delayed because administrators cannot identify device configurations or dependencies. Which practice would **MOST** reduce future downtime? 
 **Answer:** Maintaining comprehensive network documentation 
